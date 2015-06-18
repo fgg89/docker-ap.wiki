@@ -18,7 +18,7 @@ The second method is a bit trickier. The advantage is that we don't need to expo
 $ sudo docker run -i -t --rm --net=none --name=wifi-container ubuntu /bin/bash
 ```
 
-At another shell, learn the container process ID and create its namespace entry in ``/var/run/netns/`` for the ``ip netns`` command we will be using below
+At another shell:
 
 ```
 $ sudo docker inspect -f '{{.State.Pid}}' wifi-container
