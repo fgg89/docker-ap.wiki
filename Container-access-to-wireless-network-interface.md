@@ -15,13 +15,13 @@ The first method is running the container with the flag ``--net=host``. By doing
 The second method is a bit trickier. The advantage is that we don't need to expose the whole network stack but rather the particular interface that we want to control from inside the container.
 
 ```
-$ sudo docker run -i -t --rm --net=none ubuntu /bin/bash
+$ sudo docker run -i -t --rm --net=none --name=wifi-container ubuntu /bin/bash
 ```
 
 At another shell, learn the container process ID and create its namespace entry in ``/var/run/netns/`` for the ``ip netns`` command we will be using below
 
 ```
-$ sudo docker inspect -f '{{.State.Pid}}' 63f36fc01b5f
+$ sudo docker inspect -f '{{.State.Pid}}' wifi-container
 2778
 $ pid=2778
 $ sudo mkdir -p /var/run/netns
