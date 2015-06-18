@@ -46,7 +46,7 @@ or...if you want, you could run the container with the --privileged flag and you
 
 You should now be able to control the wireless interface from inside the container.
 
-Now, as described at https://docs.docker.com/articles/networking/, you could also create a eth0 interface with internet access:
+Now, as described at https://docs.docker.com/articles/networking/, you could also create a eth0 interface for accessing the internet:
 
 ```
 $ ip addr show docker0
