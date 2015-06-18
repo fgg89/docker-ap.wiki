@@ -46,8 +46,28 @@ or...if you want, you could run the container with the --privileged flag and you
 
 And that's all, now you should be able to control the wireless interface from inside the container.
 
-TODO
+Now, as described at https://docs.docker.com/articles/networking/, you could also create a eth0 interface with internet access:
 
-Add a eth0 interface with internet access
+```
+$ ip addr show docker0
+21: docker0: ...
+inet 172.17.42.1/16 scope global docker0
+...
 
-https://docs.docker.com/articles/networking/
+# Create a pair of "peer" interfaces veth0 and veth1,
+# bind the veth0 end to the bridge, and bring it up
+
+$ sudo ip link add veth0 type veth peer name veth1
+$ sudo brctl addif docker0 veth0
+$ sudo ip link set veth0 up
+
+# Place veth1 inside the container's network namespace,
+# rename to eth0, and activate it with a free IP
+
+$ sudo ip link set veth1 netns $pid
+$ sudo ip netns exec $pid ip link set dev veth1 name eth0
+$ sudo ip netns exec $pid ip link set eth0 address 12:34:56:78:9a:bc
+$ sudo ip netns exec $pid ip link set eth0 up
+$ sudo ip netns exec $pid ip addr add 172.17.42.99/16 dev eth0
+$ sudo ip netns exec $pid ip route add default via 172.17.42.1
+```
