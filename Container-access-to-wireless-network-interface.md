@@ -44,7 +44,7 @@ sudo ip netns exec $pid ip link set eth0 up
 
 or...if you want, you could run the container with the --privileged flag and you can work from there.
 
-And that's all, now you should be able to control the wireless interface from inside the container.
+You should now be able to control the wireless interface from inside the container.
 
 Now, as described at https://docs.docker.com/articles/networking/, you could also create a eth0 interface with internet access:
 
